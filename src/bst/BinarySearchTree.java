@@ -4,33 +4,71 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 public class BinarySearchTree<E> {
-  private BinaryNode<E> root;
-  int size = 0;
-  private Comparator<E> ccomparator;
+	private BinaryNode<E> root;
+	int size = 0;
+	private Comparator<E> comparator;
 
-  public Node<E> getRoot(){
-	  return this.root;
-  }
+	public Node<E> getRoot() {
+		return this.root;
+	}
+
 	/**
 	 * Constructs an empty binary search tree.
 	 */
-	public BinarySearchTree(){
+	public BinarySearchTree() {
+		this((a,b)->((Comparable<E>)a).compareTo(b));
 	}
 
 	/**
 	 * Constructs an empty binary search tree, sorted according to the specified comparator.
 	 */
 	public BinarySearchTree(Comparator<E> comparator) {
+
+		this.comparator = comparator;
 	}
 
 	/**
 	 * Inserts the specified element in the tree if no duplicate exists.
+	 *
 	 * @param e element to be inserted
 	 * @return true if the element was inserted
 	 */
 	public boolean add(E e) {
-		return false;
+		if (getRoot() == null) {
+			root=new BinaryNode<>(e);
+			size++;
+			return true;
+		}
+		boolean inserted= add(root,e);
+		if (inserted){
+			size++;
+		}
+		return inserted;
 	}
+
+	private boolean add (BinaryNode<E> node, E e){
+
+		int compareResult= comparator.compare(e, node.element);
+
+		if (compareResult == 0) {
+			return false;
+		} else if (compareResult < 0) {
+			if(node.left==null) {
+				node.left = new BinaryNode<>(e);
+				return true;
+			}
+			return add(node.left,e);
+		} else {
+			if(node.right==null) {
+				node.right = new BinaryNode<>(e);
+				return true;
+			}
+			return add(node.right,e);
+		}
+	}
+
+
+
 
 	/**
 	 * Computes the height of tree.

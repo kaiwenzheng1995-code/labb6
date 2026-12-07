@@ -32,7 +32,7 @@ class BinarySearchTreeTest {
 
 
 
-		// 1. @Test
+		 @Test
 		@DisplayName("can add one element.")
 		public void canAddOneElement() {
 			assertTrue(tree.add(500));
@@ -75,13 +75,13 @@ class BinarySearchTreeTest {
 			tree.add(500);
 		}
 
-		//2. @Test
+		@Test
 		@DisplayName("has a size of 1.")
 		void size() {
 			assertEquals(1, tree.size(), "Wrong size of empty tree");
 		}
 
-		// 5. @Test
+		@Test
 		@DisplayName("has a size of 2 when another element is added.")
 		void addOneChangesSize() {
 			tree.add(100);
@@ -134,26 +134,26 @@ class BinarySearchTreeTest {
 			}
 		}
 
-		// 6. @Test
+		@Test
 		@DisplayName("has the correct size.")
 		void size() {
 			assertEquals(10, tree.size(), "Wrong size after add");
 			}
 
-		// 7. @Test
+		@Test
 		@DisplayName("do not allow duplicates.")
 		void testDuplicates() {
 			assertFalse(tree.add(1000));
 		}
 
-		// 8. @Test
+		@Test
 		@DisplayName("does not grow from duplicates.")
 		void testSizeDuplicates() {
 			tree.add(500);
 			assertEquals(10, tree.size());
 		}
 
-		// 9. @Test
+		@Test
 		@DisplayName("allows new unique elements.")
 		void canAddOne() {
 			assertTrue(tree.add(999));
@@ -221,13 +221,13 @@ class BinarySearchTreeTest {
 			}
 		}
 
-		// 3. @Test
+		@Test
 		@DisplayName("has the correct size")
 		void size(){
 			assertEquals(5, tree.size(), "Wrong size after add");
 		}
 
-		// 4. @Test
+		@Test
 		@DisplayName("can not add a string with the same length")
 		void canNotAddSameLength() {
 			assertFalse(tree.add("1"));
